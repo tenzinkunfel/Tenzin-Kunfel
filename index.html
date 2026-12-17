@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenzin Kunfel — Aspiring Software Developer</title>
+  <meta name="description" content="Portfolio of Tenzin Kunfel — recent BCA graduate from Jain University, Bangalore (2023–2026) and aspiring software developer building web and Python applications.">
+  <meta name="theme-color" content="#e8e7e3">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='500' fill='%23f3f2ee'%3ETK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..115,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      background-color: #e8e7e3;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --paper: #e8e7e3;
+      --paper-soft: #f3f2ee;
+      --ink: #111111;
+      --ink-secondary: #4a4a4a;
+      --ink-muted: #666666;
+      --ink-hairline: rgba(17, 17, 17, 0.12);
+
+      --dark-bg: #0b0b0c;
+      --dark-surface: #141416;
+      --dark-raised: #1c1c1f;
+      --dark-fg: #f3f2ee;
+      --dark-secondary: #a8a8ad;
+      --dark-muted: #7c7c82;
+      --dark-hairline: rgba(243, 242, 238, 0.12);
+
+      --accent: #d94b34;
+      --accent-ink: #a8301f;
+
+      --font-display: 'Archivo', 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: #111111;
+      color: #f3f2ee;
+    }
+
+    .dark-surface ::selection {
+      background: #f3f2ee;
+      color: #111111;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--dark-fg);
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 40px;
+      }
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(232, 231, 227, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--ink-hairline);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .frame-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 160ms var(--ease);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 240ms var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid var(--ink-hairline);
+    }
+
+    @media (min-width: 860px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .menu-toggle .line-top,
+    .menu-toggle .line-bottom {
+      transition: transform 220ms var(--ease);
+      transform-origin: center;
+    }
+
+    .menu-toggle[aria-expanded="true"] .line-top {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .line-bottom {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 64px 0 0 0;
+      z-index: 70;
+      background: var(--paper);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-inner {
+      height: 100%;
+      padding: 28px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-menu-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--ink-hairline);
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--ink-hairline);
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .mobile-nav-link span:first-child {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .mobile-menu-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--dark-fg);
+    }
+
+    .btn-primary:hover {
+      background: #242424;
+    }
+
+    .btn-light {
+      background: var(--dark-fg);
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      background: #dfded9;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--ink-hairline);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(17, 17, 17, 0.28);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--dark-hairline);
+      color: var(--dark-fg);
+    }
+
+    .btn-outline:hover {
+      background: var(--dark-raised);
+      border-color: rgba(243, 242, 238, 0.28);
+    }
+
+    .btn-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(243, 242, 238, 0.14);
+      transition: transform 200ms var(--ease);
+    }
+
+    .btn-arrow.dark-arrow {
+      background: rgba(17, 17, 17, 0.1);
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translate(1px, -1px);
+    }
+
+    @media (max-width: 520px) {
+      .site-header .btn-sm {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--paper);
+      color: var(--ink);
+      padding-top: 28px;
+      padding-bottom: 32px;
+      min-height: calc(100dvh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-top: 40px;
+        padding-bottom: 32px;
+      }
+    }
+
+    .hero-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      align-content: center;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 56px;
+      }
+    }
+
+    .hero-copy,
+    .hero-frame {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .hairline-tick {
+      width: 24px;
+      height: 1px;
+      background: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 24px 0;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.9vw, 68px);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-variation-settings: "wdth" 102;
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .line-inner {
+      display: block;
+    }
+
+    .muted-line {
+      color: var(--ink-secondary);
+    }
+
+    .hero-sub {
+      margin: 0 0 28px 0;
+      max-width: 34rem;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Viewfinder Card: outer 24px - 16px padding = 8px inner radius */
+    .viewfinder-card {
+      position: relative;
+      background: var(--dark-bg);
+      color: var(--dark-fg);
+      border-radius: 24px;
+      padding: 16px;
+      border: 1px solid rgba(17, 17, 17, 0.16);
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .vf-corner.tl { top: 8px; left: 8px; border-top: 1px solid rgba(243, 242, 238, 0.35); border-left: 1px solid rgba(243, 242, 238, 0.35); }
+    .vf-corner.tr { top: 8px; right: 8px; border-top: 1px solid rgba(243, 242, 238, 0.35); border-right: 1px solid rgba(243, 242, 238, 0.35); }
+    .vf-corner.bl { bottom: 8px; left: 8px; border-bottom: 1px solid rgba(243, 242, 238, 0.35); border-left: 1px solid rgba(243, 242, 238, 0.35); }
+    .vf-corner.br { bottom: 8px; right: 8px; border-bottom: 1px solid rgba(243, 242, 238, 0.35); border-right: 1px solid rgba(243, 242, 238, 0.35); }
+
+    .vf-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-inline: 4px;
+      font-size: 12px;
+      color: var(--dark-secondary);
+      margin-bottom: 12px;
+    }
+
+    .vf-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes tallyPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.42;
+        transform: scale(0.88);
+      }
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: tallyPulse 2.8s var(--ease) infinite;
+    }
+
+    .vf-stage {
+      position: relative;
+      min-height: 224px;
+      border-radius: 8px;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-hairline);
+      overflow: hidden;
+    }
+
+    .vf-preview {
+      display: none;
+      padding: 16px;
+      height: 100%;
+    }
+
+    .vf-preview.is-active {
+      display: block;
+    }
+
+    .schematic-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dark-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--dark-hairline);
+      margin-bottom: 12px;
+    }
+
+    .sch-hero-block {
+      padding: 14px;
+      border-radius: 6px;
+      background: var(--dark-raised);
+      border: 1px solid var(--dark-hairline);
+      margin-bottom: 12px;
+    }
+
+    .sch-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dark-secondary);
+      margin-bottom: 4px;
+    }
+
+    .sch-heading {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--dark-fg);
+      margin-bottom: 10px;
+    }
+
+    .sch-copy {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--dark-secondary);
+    }
+
+    .sch-spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--dark-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dark-muted);
+    }
+
+    .sch-spec-row strong {
+      color: var(--dark-fg);
+      font-weight: 500;
+    }
+
+    .sch-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sch-cell {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--dark-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sch-cell span {
+      font-size: 12px;
+      color: var(--dark-muted);
+    }
+
+    .sch-cell strong {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .sch-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .sch-split {
+        grid-template-columns: 92px 1fr;
+      }
+    }
+
+    .sch-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sch-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--dark-secondary);
+      border: 1px solid var(--dark-hairline);
+    }
+
+    .sch-pill.active {
+      background: var(--dark-fg);
+      color: var(--ink);
+      border-color: var(--dark-fg);
+    }
+
+    .sch-editor {
+      padding: 14px;
+      border-radius: 6px;
+      background: var(--dark-raised);
+      border: 1px solid var(--dark-hairline);
+    }
+
+    .vf-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .vf-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark-secondary);
+      border: 1px solid var(--dark-hairline);
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .vf-tab:hover {
+      color: var(--dark-fg);
+    }
+
+    .vf-tab.is-active {
+      background: var(--dark-fg);
+      color: var(--ink);
+      border-color: var(--dark-fg);
+    }
+
+    .vf-tab .mono {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    /* Hero Footer Strip */
+    .hero-foot {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--ink-hairline);
+      font-size: 13px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-foot {
+        grid-template-columns: 1.2fr 1.2fr 0.8fr;
+        align-items: center;
+      }
+
+      .align-right {
+        text-align: right;
+      }
+    }
+
+    .hero-foot-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .muted-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Dark Sections */
+    .dark-surface {
+      background: var(--dark-bg);
+      color: var(--dark-fg);
+    }
+
+    .section-bar {
+      border-top: 1px solid var(--dark-hairline);
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    .section-bar-inner {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--dark-muted);
+    }
+
+    .bar-center {
+      color: var(--dark-secondary);
+    }
+
+    .manifesto-section {
+      padding-bottom: 96px;
+    }
+
+    .manifesto-inner {
+      padding-top: 88px;
+      max-width: 960px;
+    }
+
+    @media (min-width: 768px) {
+      .manifesto-inner {
+        padding-top: 120px;
+      }
+    }
+
+    .manifesto-text {
+      margin: 0 0 32px 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.8vw, 52px);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .manifesto-word {
+      color: #6e6e75;
+      transition: color 140ms linear;
+    }
+
+    .manifesto-word.is-lit {
+      color: var(--dark-fg);
+    }
+
+    .manifesto-sub {
+      margin: 0;
+      max-width: 40rem;
+      font-size: 17px;
+      color: var(--dark-secondary);
+    }
+
+    .about-grid {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--dark-hairline);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--dark-secondary);
+    }
+
+    .about-copy p {
+      margin: 0;
+    }
+
+    .about-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--dark-hairline);
+    }
+
+    .about-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--dark-hairline);
+      font-size: 14px;
+      color: var(--dark-secondary);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .about-list li span:first-child {
+      font-size: 12px;
+      color: var(--dark-muted);
+      flex-shrink: 0;
+    }
+
+    /* Skills Section */
+    .skills-section {
+      padding-top: 40px;
+      padding-bottom: 80px;
+    }
+
+    .skills-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .skill-card {
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-hairline);
+    }
+
+    .skill-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--dark-fg);
+      margin-bottom: 16px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-list span {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--dark-raised);
+      border: 1px solid var(--dark-hairline);
+      font-size: 13px;
+      color: var(--dark-fg);
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .skill-list span:hover {
+      border-color: rgba(243, 242, 238, 0.28);
+      background: #232327;
+    }
+
+    /* Selected Work */
+    .work-section {
+      padding-top: 40px;
+      padding-bottom: 112px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      color: var(--dark-muted);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--dark-secondary);
+      border-bottom: 1px solid var(--dark-hairline);
+      padding-bottom: 4px;
+      align-self: flex-start;
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .text-link:hover {
+      color: var(--dark-fg);
+      border-color: var(--dark-fg);
+    }
+
+    .work-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    @media (min-width: 820px) {
+      .work-item {
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+        padding: 48px 0;
+      }
+    }
+
+    .work-meta {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .work-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+
+    .work-num {
+      font-size: 13px;
+      color: var(--dark-fg);
+    }
+
+    .work-type {
+      font-size: 12px;
+      color: var(--dark-muted);
+    }
+
+    .work-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .schematic-link {
+      color: var(--dark-secondary);
+      border-bottom: 1px solid var(--dark-hairline);
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .schematic-link:hover {
+      color: var(--dark-fg);
+      border-color: var(--dark-fg);
+    }
+
+    .work-title {
+      margin: 0 0 4px 0;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .work-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--dark-secondary);
+    }
+
+    .work-toggle svg {
+      transition: transform 200ms var(--ease);
+    }
+
+    .work-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .work-desc {
+      margin: 0 0 20px 0;
+      max-width: 46rem;
+      font-size: 16px;
+      color: var(--dark-secondary);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--dark-hairline);
+      font-size: 12px;
+      color: var(--dark-secondary);
+    }
+
+    .work-details {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-hairline);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .details-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: var(--dark-muted);
+      margin-bottom: 8px;
+    }
+
+    .detail-block p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--dark-secondary);
+    }
+
+    /* Light Sheet Section: Background */
+    .light-sheet {
+      position: relative;
+      z-index: 10;
+      background: var(--paper-soft);
+      color: var(--ink);
+      border-radius: 28px 28px 0 0;
+      margin-top: -28px;
+      padding: 80px 0 96px;
+    }
+
+    @media (min-width: 768px) {
+      .light-sheet {
+        border-radius: 40px 40px 0 0;
+        margin-top: -40px;
+        padding: 104px 0 112px;
+      }
+    }
+
+    .light-header {
+      border-bottom-color: var(--ink-hairline);
+    }
+
+    .dark-kicker {
+      color: var(--ink-muted);
+    }
+
+    .dark-title {
+      color: var(--ink);
+    }
+
+    .section-aside {
+      margin: 0;
+      max-width: 24rem;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .ledger-group {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .ledger-group {
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+      }
+    }
+
+    .ledger-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 4px;
+    }
+
+    .ledger-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--ink-hairline);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--ink-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .ledger-row {
+        grid-template-columns: 180px 1fr;
+        gap: 28px;
+      }
+    }
+
+    .ledger-date {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .ledger-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ledger-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .ledger-org {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list {
+      margin: 0 0 16px 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .clean-list li + li {
+      margin-top: 8px;
+    }
+
+    .recognition-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-light {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ink-hairline);
+      background: #ffffff;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .ledger-note {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .capabilities-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    .cap-card {
+      padding: 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--ink-hairline);
+    }
+
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .cap-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cap-list span {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--paper-soft);
+      border: 1px solid var(--ink-hairline);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Verified Certificates */
+    .cert-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .cert-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .cert-feature-card {
+      text-align: left;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid var(--ink-hairline);
+      transition: border-color 160ms var(--ease);
+    }
+
+    @media (min-width: 680px) {
+      .cert-feature-card {
+        grid-template-columns: 260px 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+    }
+
+    .cert-feature-card:hover {
+      border-color: rgba(17, 17, 17, 0.36);
+    }
+
+    .cert-feature-card .cert-thumb {
+      margin-bottom: 0;
+    }
+
+    .cert-feature-card:hover .cert-thumb img {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    .cert-feature-body {
+      padding: 8px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .cert-feature-body {
+        padding: 12px 16px 12px 0;
+      }
+    }
+
+    .cert-feature-note {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .cert-card {
+      text-align: left;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid var(--ink-hairline);
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .cert-card:hover {
+      border-color: rgba(17, 17, 17, 0.36);
+    }
+
+    .cert-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--ink-hairline);
+      margin-bottom: 12px;
+    }
+
+    .cert-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.04);
+      transition: filter 200ms var(--ease);
+    }
+
+    .cert-card:hover .cert-thumb img {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    .cert-meta {
+      width: 100%;
+      flex: 1;
+      padding: 4px 8px 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cert-issuer {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .cert-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .cert-open {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Coursework & Technical Certifications Ledger */
+    .cert-subhead {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--ink-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cert-subhead-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .cert-count {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .cert-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cert-filter-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--ink-hairline);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .cert-filter-btn:hover {
+      border-color: rgba(17, 17, 17, 0.32);
+      color: var(--ink);
+    }
+
+    .cert-filter-btn.is-active {
+      background: var(--ink);
+      color: var(--dark-fg);
+      border-color: var(--ink);
+    }
+
+    .cert-ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .cert-ledger-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .cert-ledger-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--ink-hairline);
+      transition: border-color 160ms var(--ease);
+    }
+
+    .cert-ledger-card:hover {
+      border-color: rgba(17, 17, 17, 0.36);
+    }
+
+    .cert-ledger-card[hidden] {
+      display: none;
+    }
+
+    .cert-ledger-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .cert-platform-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--paper-soft);
+      border: 1px solid var(--ink-hairline);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .cert-ledger-title {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .cert-ledger-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ink-hairline);
+    }
+
+    .cert-ledger-id {
+      font-size: 11px;
+      color: var(--ink-muted);
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cert-ledger-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cert-view-btn,
+    .cert-verify-link {
+      font-size: 12px;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.28);
+      padding-bottom: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .cert-view-btn:hover,
+    .cert-verify-link:hover {
+      border-color: var(--ink);
+    }
+
+    .cert-verify-link {
+      color: var(--ink-secondary);
+    }
+
+    .cert-more-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .cert-more-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(17, 17, 17, 0.22);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .cert-more-btn:hover {
+      background: var(--paper-soft);
+      border-color: var(--ink);
+    }
+
+    .cert-more-btn[hidden] {
+      display: none;
+    }
+
+    /* Certificate Lightbox */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 11, 12, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .cert-modal[hidden] {
+      display: none;
+    }
+
+    .cert-modal-box {
+      width: 100%;
+      max-width: 880px;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cert-modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 8px 12px;
+    }
+
+    .cert-modal-meta {
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .cert-modal-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .cert-modal-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .cert-modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cert-modal-verify,
+    .cert-modal-nav,
+    .cert-modal-close {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--ink-hairline);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cert-modal-verify {
+      background: var(--ink);
+      color: var(--dark-fg);
+      border-color: var(--ink);
+    }
+
+    .cert-modal-verify:hover {
+      background: #242424;
+    }
+
+    .cert-modal-verify[hidden] {
+      display: none;
+    }
+
+    .cert-modal-nav:hover,
+    .cert-modal-close:hover {
+      background: var(--paper-soft);
+    }
+
+    .cert-modal-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .cert-modal-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      background: var(--paper-soft);
+    }
+
+    /* Contact Footer */
+    .contact-section {
+      padding: 88px 0 40px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 64px;
+        align-items: start;
+      }
+    }
+
+    .contact-title {
+      margin: 0 0 16px 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-sub {
+      margin: 0 0 28px 0;
+      max-width: 32rem;
+      font-size: 16px;
+      color: var(--dark-secondary);
+    }
+
+    .contact-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--dark-hairline);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 20px;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 12px;
+      border-bottom: 1px solid var(--dark-hairline);
+      transition: background-color 160ms var(--ease);
+    }
+
+    .contact-row:hover {
+      background: var(--dark-surface);
+    }
+
+    .contact-key {
+      font-size: 12px;
+      color: var(--dark-muted);
+    }
+
+    .contact-val {
+      font-size: 15px;
+      color: var(--dark-fg);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-icon {
+      text-align: right;
+      color: var(--dark-secondary);
+      transition: transform 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .contact-row:hover .contact-icon {
+      transform: translate(2px, -2px);
+      color: var(--dark-fg);
+    }
+
+    .footer-colophon {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .muted-text {
+      color: var(--dark-muted);
+    }
+
+    .back-top {
+      color: var(--dark-secondary);
+      transition: color 160ms var(--ease);
+    }
+
+    .back-top:hover {
+      color: var(--dark-fg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .manifesto-word {
+        color: var(--dark-fg);
+      }
+
+      .status-dot {
+        animation: none;
+      }
+
+      .scroll-progress {
+        display: none;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark" aria-label="Tenzin Kunfel home">
+        <span class="frame-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M5 2H2V5M13 2H16V5M5 16H2V13M13 16H16V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            <rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Tenzin Kunfel</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">
+          <span>Get in touch</span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path class="line-top" d="M3 7H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="line-bottom" d="M3 13H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-meta mono">Navigation</div>
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-nav-link"><span>01</span><span>About</span></a>
+        <a href="#skills" class="mobile-nav-link"><span>02</span><span>Skills</span></a>
+        <a href="#projects" class="mobile-nav-link"><span>03</span><span>Projects</span></a>
+        <a href="#education" class="mobile-nav-link"><span>04</span><span>Education</span></a>
+        <a href="#contact" class="mobile-nav-link"><span>05</span><span>Contact</span></a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <a href="mailto:ten.kun8424@gmail.com">ten.kun8424@gmail.com</a>
+        <span class="mono muted-label">Bengaluru, India</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow mono">
+            <span class="hairline-tick" aria-hidden="true"></span>
+            <span>Aspiring Software Developer · BCA ’26 · Bengaluru</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">Aspiring software</span></span>
+            <span class="line-mask"><span class="line-inner">developer building</span></span>
+            <span class="line-mask"><span class="line-inner muted-line">practical web apps</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            I’m Tenzin Kunfel, a recent BCA graduate from Jain University, Bangalore (2023–2026). I’m looking for my first full-time opportunity in software and application development, where I can write clean code, keep learning, and contribute to real products.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>View projects</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <button type="button" class="btn btn-ghost copy-email-btn" data-email="ten.kun8424@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="copy-label">Copy email</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-frame" aria-label="Featured project frame switcher">
+          <div class="viewfinder-card">
+            <span class="vf-corner tl" aria-hidden="true"></span>
+            <span class="vf-corner tr" aria-hidden="true"></span>
+            <span class="vf-corner bl" aria-hidden="true"></span>
+            <span class="vf-corner br" aria-hidden="true"></span>
+
+            <div class="vf-top">
+              <span class="mono vf-index" id="vf-index">Frame 01 / 02</span>
+              <span class="mono vf-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Open to entry-level roles
+              </span>
+            </div>
+
+            <div class="vf-stage" id="vf-stage">
+              <div class="vf-preview is-active" data-preview="eco-brick">
+                <div class="schematic">
+                  <div class="schematic-bar">
+                    <span>eco-brick</span>
+                    <a href="https://www.figma.com/community/file/1572263487514728368/eco-brick-connect-app-design" target="_blank" rel="noopener noreferrer" class="schematic-link">Figma file ↗</a>
+                  </div>
+                  <div class="schematic-body">
+                    <div class="sch-hero-block">
+                      <div class="sch-tag">Sustainable construction</div>
+                      <div class="sch-heading">Eco-friendly brick alternatives</div>
+                      <p class="sch-copy">Web platform exploring plastic waste collection, user workflows, and digital engagement around sustainable building practices.</p>
+                    </div>
+                    <div class="sch-cols">
+                      <div class="sch-cell">
+                        <span class="mono">01</span>
+                        <strong>Waste collection flow</strong>
+                      </div>
+                      <div class="sch-cell">
+                        <span class="mono">02</span>
+                        <strong>Digital engagement</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vf-preview" data-preview="think-write">
+                <div class="schematic">
+                  <div class="schematic-bar">
+                    <span>think-and-write</span>
+                    <a href="https://tenzin-glitch.github.io/Think-Write/" target="_blank" rel="noopener noreferrer" class="schematic-link">Live site ↗</a>
+                  </div>
+                  <div class="schematic-body">
+                    <div class="sch-split">
+                      <div class="sch-rail">
+                        <span class="sch-pill active">Outline</span>
+                        <span class="sch-pill">Draft</span>
+                        <span class="sch-pill">Assist</span>
+                      </div>
+                      <div class="sch-editor">
+                        <div class="sch-heading">Academic writing workspace</div>
+                        <p class="sch-copy">A concept exploring academic writing, assignment workflows, and AI-assisted tools in one structured flow.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vf-tabs" role="tablist" aria-label="Featured projects">
+              <button type="button" class="vf-tab is-active" role="tab" aria-selected="true" data-target="eco-brick">
+                <span class="mono">01</span>
+                <span>Eco Brick</span>
+              </button>
+              <button type="button" class="vf-tab" role="tab" aria-selected="false" data-target="think-write">
+                <span class="mono">02</span>
+                <span>Think &amp; Write</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container hero-foot">
+        <div class="hero-foot-item">
+          <span class="mono muted-label">Internship</span>
+          <span>AI Web Development Intern, InAmigos Foundation (2026)</span>
+        </div>
+        <div class="hero-foot-item">
+          <span class="mono muted-label">Foundation</span>
+          <span>HTML · CSS · JavaScript · Python · UI/UX · GitHub</span>
+        </div>
+        <div class="hero-foot-item align-right">
+          <span class="mono muted-label">Local time</span>
+          <span class="mono" id="ist-clock">Bengaluru</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section class="manifesto-section dark-surface" id="about">
+      <div class="section-bar">
+        <div class="container section-bar-inner mono">
+          <span>01 / About Me</span>
+          <span class="bar-center">Fresher · BCA Graduate</span>
+          <span>Bengaluru</span>
+        </div>
+      </div>
+
+      <div class="container manifesto-inner">
+        <p class="manifesto-text" id="manifesto-text">
+          I enjoy understanding how software works, experimenting with new tools, and turning rough ideas into usable applications.
+        </p>
+
+        <div class="about-grid reveal-item">
+          <div class="about-copy">
+            <p>
+              I recently completed my Bachelor of Computer Applications (2023–2026) at Jain University, Bangalore, along with a short-term AI Web Development internship at InAmigos Foundation. I enjoy building personal and academic web projects and exploring how software, Python, and AI-assisted tools fit together.
+            </p>
+            <p>
+              Alongside coding, I’m genuinely interested in UI/UX, visual presentation, and creative problem-solving — shaped in part by my cinematography training. I’m looking for an entry-level developer role where I can keep learning, explore different areas of software engineering, and grow into a specialist over time.
+            </p>
+          </div>
+
+          <ul class="about-list" aria-label="How I approach technology">
+            <li><span class="mono">01</span><span>Curious about how applications and digital products are built</span></li>
+            <li><span class="mono">02</span><span>Enjoys experimenting with code, tools, and new ideas</span></li>
+            <li><span class="mono">03</span><span>Cares about clear layout, design, and user experience</span></li>
+            <li><span class="mono">04</span><span>Ready to learn from experienced engineers and take feedback</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-section dark-surface" id="skills">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <div class="mono section-kicker">02 / Skills</div>
+            <h2 class="section-title">Technical foundation and areas of interest</h2>
+          </div>
+          <p class="section-aside" style="color: var(--dark-secondary);">
+            Honest snapshot of the tools I work with today and the engineering tracks I want to grow in
+          </p>
+        </div>
+
+        <div class="skills-grid reveal-item">
+          <div class="skill-card">
+            <div class="skill-card-title">Core Technical Foundation</div>
+            <div class="skill-list">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Python</span>
+              <span>Basic UI/UX Design</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>AI-Assisted Development Tools</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-title">Interests &amp; Development Tracks</div>
+            <div class="skill-list">
+              <span>Software Development</span>
+              <span>Web Application Development</span>
+              <span>Application Development</span>
+              <span>Python Development</span>
+              <span>AI-Powered Applications</span>
+              <span>UI/UX &amp; Product Design</span>
+              <span>Creative Problem-Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="work-section dark-surface" id="projects">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <div class="mono section-kicker">03 / Projects</div>
+            <h2 class="section-title">Personal and academic projects</h2>
+          </div>
+          <a href="https://github.com/Tenzin-glitch" target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>github.com/Tenzin-glitch</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="work-list">
+          <!-- Project 01 -->
+          <article class="work-item reveal-item" data-project="eco-brick">
+            <div class="work-meta">
+              <span class="mono work-num">01</span>
+              <span class="mono work-type">Web Platform</span>
+            </div>
+
+            <div class="work-main">
+              <div class="work-top">
+                <div>
+                  <h3 class="work-title">Eco Brick</h3>
+                  <p class="work-subtitle">Sustainability Awareness Web Platform</p>
+                </div>
+                <div class="work-actions">
+                  <a href="https://www.figma.com/community/file/1572263487514728368/eco-brick-connect-app-design" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+                    <span>View Figma design</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-eco-brick">
+                    <span>Inspect details</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="work-desc">
+                A project focused on sustainable construction and eco-friendly brick alternatives. Explores plastic waste collection, user workflows, and digital engagement around practical sustainability awareness.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">User Workflows</span>
+                <span class="tag">UI/UX Design</span>
+              </div>
+
+              <div class="work-details" id="details-eco-brick" hidden>
+                <div class="details-grid">
+                  <div class="detail-block">
+                    <div class="mono detail-label">Scope</div>
+                    <p>Built as a web-based platform exploring how eco-friendly brick alternatives and plastic waste collection can be presented clearly to everyday users.</p>
+                  </div>
+                  <div class="detail-block">
+                    <div class="mono detail-label">Focus</div>
+                    <p>Structured content presentation, accessible layout choices, and straightforward user flows aimed at clear digital engagement.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="work-item reveal-item" data-project="think-write">
+            <div class="work-meta">
+              <span class="mono work-num">02</span>
+              <span class="mono work-type">Productivity Concept</span>
+            </div>
+
+            <div class="work-main">
+              <div class="work-top">
+                <div>
+                  <h3 class="work-title">Think &amp; Write</h3>
+                  <p class="work-subtitle">AI-Powered Writing &amp; Productivity Platform</p>
+                </div>
+                <div class="work-actions">
+                  <a href="https://tenzin-glitch.github.io/Think-Write/" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+                    <span>Visit live site</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-think-write">
+                    <span>Inspect details</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="work-desc">
+                A concept exploring academic writing, productivity, assignment workflows, and AI-assisted tools — focused on helping users move smoothly from early notes to structured drafts.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">Academic Writing</span>
+                <span class="tag">Assignment Workflows</span>
+                <span class="tag">AI-Assisted Tools</span>
+                <span class="tag">UI/UX Concept</span>
+              </div>
+
+              <div class="work-details" id="details-think-write" hidden>
+                <div class="details-grid">
+                  <div class="detail-block">
+                    <div class="mono detail-label">Scope</div>
+                    <p>Explored how academic writing tasks and assignment organization can be unified into a calmer workspace alongside AI-assisted tools.</p>
+                  </div>
+                  <div class="detail-block">
+                    <div class="mono detail-label">Focus</div>
+                    <p>Designed clean workflow stages for outlining, drafting, and organizing ideas without cluttering the writing surface.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION, INTERNSHIP & CERTIFICATIONS -->
+    <section class="background-section light-sheet" id="education">
+      <div class="container">
+        <div class="section-header light-header reveal-item">
+          <div>
+            <div class="mono section-kicker dark-kicker">04 / Education &amp; Credentials</div>
+            <h2 class="section-title dark-title">Education, internship, and certifications</h2>
+          </div>
+          <p class="section-aside">
+            Academic foundation in computer applications, a verified web development internship, cinematography training, and self-paced technical coursework
+          </p>
+        </div>
+
+        <!-- Internship -->
+        <div class="ledger-group reveal-item">
+          <div class="ledger-label mono">Internship</div>
+          <div class="ledger-rows">
+            <div class="ledger-row">
+              <div class="ledger-date mono">24/06 — 18/07/2026</div>
+              <div class="ledger-content">
+                <div class="ledger-head">
+                  <h3>AI Web Development Intern</h3>
+                  <span class="ledger-org">InAmigos Foundation · via Internshala</span>
+                </div>
+                <ul class="clean-list">
+                  <li>Completed a short-term AI Web Development internship focused on building and refining web interfaces.</li>
+                  <li>Worked with HTML, CSS, JavaScript, and AI-assisted development tools to improve layout clarity and usability.</li>
+                </ul>
+                <div class="recognition-row">
+                  <span class="chip-light">Certificate of Internship (22/07/2026)</span>
+                  <span class="chip-light">Internshala Selection Certificate (23/06/2026 · ID: i3lvuaobh56)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="ledger-group reveal-item">
+          <div class="ledger-label mono">Education</div>
+          <div class="ledger-rows">
+            <div class="ledger-row">
+              <div class="ledger-date mono">2023 — 2026</div>
+              <div class="ledger-content">
+                <div class="ledger-head">
+                  <h3>Bachelor of Computer Applications (BCA)</h3>
+                  <span class="ledger-org">Jain University, Bangalore</span>
+                </div>
+                <p class="ledger-note">Undergraduate degree covering programming fundamentals, web technologies, databases, and application development</p>
+              </div>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-date mono">2022</div>
+              <div class="ledger-content">
+                <div class="ledger-head">
+                  <h3>Certificate in Cinematography</h3>
+                  <span class="ledger-org">Tibetan Dung Cinematography Workshop</span>
+                </div>
+                <p class="ledger-note">Workshop training in visual framing, camera work, screenwriting, sound recording, directing, and editing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Certificates -->
+        <div class="ledger-group reveal-item">
+          <div class="ledger-label mono">Certificates</div>
+          <div class="cert-column">
+            <div class="cert-grid">
+              <button type="button" class="cert-card" data-cert-src="assets/certificate-inamigos.jpg" data-cert-title="InAmigos Foundation — Certificate of Internship (22/07/2026)" data-cert-sub="InAmigos Foundation · 24/06/2026 to 18/07/2026 · AI Web Development Internship">
+                <div class="cert-thumb">
+                  <img src="assets/certificate-inamigos.jpg" alt="InAmigos Foundation Certificate of Internship awarded to Tenzin Kunfel for AI Web Development Internship">
+                </div>
+                <div class="cert-meta">
+                  <div>
+                    <div class="cert-issuer mono">InAmigos Foundation · 22/07/2026</div>
+                    <div class="cert-name">Certificate of Internship — AI Web Development</div>
+                  </div>
+                  <span class="cert-open mono">View ↗</span>
+                </div>
+              </button>
+
+              <button type="button" class="cert-card" data-cert-src="assets/certificate-internshala-selection.jpg" data-cert-title="Internshala — Certificate of Selection (23/06/2026)" data-cert-sub="Internshala · June 23, 2026 · Certificate No: i3lvuaobh56" data-cert-verify="https://internshala.com/verify_certificate">
+                <div class="cert-thumb">
+                  <img src="assets/certificate-internshala-selection.jpg" alt="Internshala Certificate of Selection awarded to Tenzin Kunfel for AI Web Development internship at InAmigos Foundation">
+                </div>
+                <div class="cert-meta">
+                  <div>
+                    <div class="cert-issuer mono">Internshala · 23/06/2026</div>
+                    <div class="cert-name">Certificate of Selection — AI Web Development</div>
+                  </div>
+                  <span class="cert-open mono">View ↗</span>
+                </div>
+              </button>
+
+              <button type="button" class="cert-card" data-cert-src="assets/certificate-drung.jpg" data-cert-title="Certificate in Cinematography — Tibetan Dung Cinematography Workshop" data-cert-sub="Tibetan Dung Cinematography Workshop · Drung Tibetan Filmmakers Collective">
+                <div class="cert-thumb">
+                  <img src="assets/certificate-drung.jpg" alt="Certificate of Participation from Drung Tibetan Filmmakers Collective workshop">
+                </div>
+                <div class="cert-meta">
+                  <div>
+                    <div class="cert-issuer mono">Tibetan Dung Workshop · 2022</div>
+                    <div class="cert-name">Certificate in Cinematography</div>
+                  </div>
+                  <span class="cert-open mono">View ↗</span>
+                </div>
+              </button>
+            </div>
+
+          <!-- Coursework & Technical Certifications (18 verified credentials) -->
+          <div class="cert-subhead">
+            <div class="cert-subhead-title">Coursework &amp; Technical Certifications</div>
+            <div class="cert-count mono" id="cert-count">Showing 6 of 18 · Coursera &amp; LinkedIn Learning</div>
+          </div>
+
+          <div class="cert-filters" role="tablist" aria-label="Filter technical certificates by track">
+            <button type="button" class="cert-filter-btn is-active" role="tab" aria-selected="true" data-cert-filter="all">All (18)</button>
+            <button type="button" class="cert-filter-btn" role="tab" aria-selected="false" data-cert-filter="web">Web &amp; Full-Stack (5)</button>
+            <button type="button" class="cert-filter-btn" role="tab" aria-selected="false" data-cert-filter="data">Data, SQL &amp; Analytics (6)</button>
+            <button type="button" class="cert-filter-btn" role="tab" aria-selected="false" data-cert-filter="systems">Mobile, AI &amp; Systems (7)</button>
+          </div>
+
+          <div class="cert-ledger-grid" id="cert-ledger-grid">
+            <!-- Web & Full-Stack + Core Highlights (First 6 visible by default) -->
+            <article class="cert-ledger-card" data-category="web" data-featured="true">
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">May 03, 2026 · 3h 54m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">Next.js: Creating and Hosting a Full-Stack Site</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 512992c556a1…ab66</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-nextjs-fullstack.jpg" data-cert-title="Next.js: Creating and Hosting a Full-Stack Site" data-cert-sub="LinkedIn Learning · May 03, 2026 · ID: 512992c556a1776587aa0e7b9a568b4122d9ab32aaa278fe5f98eab20c21ab66">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="web" data-featured="true">
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Apr 05, 2026 · 3h 37m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">HTML, CSS, and JavaScript: Building the Web</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: c158ae20ac9b…dc1d</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-html-css-js.jpg" data-cert-title="HTML, CSS, and JavaScript: Building the Web" data-cert-sub="LinkedIn Learning · Apr 05, 2026 · ID: c158ae20ac9b60c774a40423179610195f272d2363444057eb2528f7ae02dc1d">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="web" data-featured="true">
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Apr 05, 2026 · 50m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">Angular: Building Large Applications</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 6b8e56075e63…5491</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-angular-large-apps.jpg" data-cert-title="Angular: Building Large Applications" data-cert-sub="LinkedIn Learning · Apr 05, 2026 · ID: 6b8e56075e632792e85189fbcb69697eb0730c915efebcc441d035bab2165491">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="data" data-featured="true">
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Google · Feb 07, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Crash Course on Python</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: AGA9IDX7TCGX</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-python-google.jpg" data-cert-title="Crash Course on Python — Google" data-cert-sub="Google via Coursera · Feb 07, 2025 · ID: AGA9IDX7TCGX" data-cert-verify="https://coursera.org/verify/AGA9IDX7TCGX">Preview ↗</button>
+                  <a href="https://coursera.org/verify/AGA9IDX7TCGX" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="data" data-featured="true">
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">CU Boulder · Sep 01, 2024</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">The Structured Query Language (SQL)</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: GFUD9E6N78RM</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-sql-cu-boulder.jpg" data-cert-title="The Structured Query Language (SQL) — University of Colorado Boulder" data-cert-sub="University of Colorado Boulder via Coursera · Sep 01, 2024 · ID: GFUD9E6N78RM" data-cert-verify="https://coursera.org/verify/GFUD9E6N78RM">Preview ↗</button>
+                  <a href="https://coursera.org/verify/GFUD9E6N78RM" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" data-featured="true">
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Google · Oct 09, 2024</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">The Bits and Bytes of Computer Networking</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: JZO9O234G7E5</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-computer-networking-google.jpg" data-cert-title="The Bits and Bytes of Computer Networking — Google" data-cert-sub="Google via Coursera · Oct 09, 2024 · ID: JZO9O234G7E5" data-cert-verify="https://coursera.org/verify/JZO9O234G7E5">Preview ↗</button>
+                  <a href="https://coursera.org/verify/JZO9O234G7E5" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Remaining 12 (Expanded on "Show all" or category filter) -->
+            <article class="cert-ledger-card" data-category="web" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Apr 05, 2026 · 1h 05m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">Angular on the Go: Large-Scale Projects</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 0ab25d3229b6…5976</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-angular-on-the-go.jpg" data-cert-title="Angular on the Go: Large-Scale Projects" data-cert-sub="LinkedIn Learning · Apr 05, 2026 · ID: 0ab25d3229b6e18da173e1f55f1e355d1a07f5ad6fc2eb8cd8a21d740a645976">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="web" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Apr 05, 2026 · 5h 52m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">PHP with MySQL Essential Training: 1 The Basics</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: faf9ae8faecf…1b71</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-php-mysql.jpg" data-cert-title="PHP with MySQL Essential Training: 1 The Basics" data-cert-sub="LinkedIn Learning · Apr 05, 2026 · ID: faf9ae8faecff7eb2aa4509a5dbbae0df72cc0e667f68680f8e1232e08ab1b71">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Meta · Sep 07, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Introduction to Android Mobile Application Development</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: I7BTS285RO5A</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-android-intro-meta.jpg" data-cert-title="Introduction to Android Mobile Application Development — Meta" data-cert-sub="Meta via Coursera · Sep 07, 2025 · ID: I7BTS285RO5A" data-cert-verify="https://coursera.org/verify/I7BTS285RO5A">Preview ↗</button>
+                  <a href="https://coursera.org/verify/I7BTS285RO5A" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">SkillUp · Sep 07, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Get Started with Android App Development</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: TDLRGX21KDYK</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-android-get-started-skillup.jpg" data-cert-title="Get Started with Android App Development — SkillUp" data-cert-sub="SkillUp via Coursera · Sep 07, 2025 · ID: TDLRGX21KDYK" data-cert-verify="https://coursera.org/verify/TDLRGX21KDYK">Preview ↗</button>
+                  <a href="https://coursera.org/verify/TDLRGX21KDYK" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">May 03, 2026 · 38m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">Machine Learning for iOS: Core ML and Create ML</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 0c6451e9ec9e…5215</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-ml-ios-coreml.jpg" data-cert-title="Machine Learning for iOS: Core ML and Create ML" data-cert-sub="LinkedIn Learning · May 03, 2026 · ID: 0c6451e9ec9e3ee287cb9a410853672e314655f0d28174bcd4145233fa175215">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="data" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">IBM · Sep 08, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Data Analysis with R</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 81E1HKHSF8YM</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-data-analysis-r-ibm.jpg" data-cert-title="Data Analysis with R — IBM" data-cert-sub="IBM via Coursera · Sep 08, 2025 · ID: 81E1HKHSF8YM" data-cert-verify="https://coursera.org/verify/81E1HKHSF8YM">Preview ↗</button>
+                  <a href="https://coursera.org/verify/81E1HKHSF8YM" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="data" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">LearnQuest · Sep 15, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Fundamentals of Data Warehousing</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 5QUWCLTO1079</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-data-warehousing-learnquest.jpg" data-cert-title="Fundamentals of Data Warehousing — LearnQuest" data-cert-sub="LearnQuest via Coursera · Sep 15, 2025 · ID: 5QUWCLTO1079" data-cert-verify="https://coursera.org/verify/5QUWCLTO1079">Preview ↗</button>
+                  <a href="https://coursera.org/verify/5QUWCLTO1079" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="data" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">UC Irvine · Sep 15, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Data Warehousing and Business Intelligence</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 6X9PHHA5KRR0</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-dw-bi-uci.jpg" data-cert-title="Data Warehousing and Business Intelligence — UC Irvine" data-cert-sub="University of California, Irvine via Coursera · Sep 15, 2025 · ID: 6X9PHHA5KRR0" data-cert-verify="https://coursera.org/verify/6X9PHHA5KRR0">Preview ↗</button>
+                  <a href="https://coursera.org/verify/6X9PHHA5KRR0" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="data" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">Univ. of London · Feb 10, 2025</span>
+                  <span class="cert-platform-pill mono">Coursera</span>
+                </div>
+                <h3 class="cert-ledger-title">Probability and Statistics: To p or not to p?</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: PZ4TWSCYAGZ6</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/coursera-probability-statistics-uol.jpg" data-cert-title="Probability and Statistics: To p or not to p? — University of London" data-cert-sub="University of London via Coursera · Feb 10, 2025 · ID: PZ4TWSCYAGZ6" data-cert-verify="https://coursera.org/verify/PZ4TWSCYAGZ6">Preview ↗</button>
+                  <a href="https://coursera.org/verify/PZ4TWSCYAGZ6" target="_blank" rel="noopener noreferrer" class="cert-verify-link mono">Verify ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">May 03, 2026 · 3h 29m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">C++ Design Patterns: Behavioral</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 17e4512ba35c…3c7f</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-cpp-design-patterns.jpg" data-cert-title="C++ Design Patterns: Behavioral" data-cert-sub="LinkedIn Learning · May 03, 2026 · ID: 17e4512ba35c444a80c6e7cfe64aeb03da1371aba427208f3c7839dfcc2c3c7f">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">May 03, 2026 · 6h 13m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">Ruby: Testing with RSpec</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: b223a6f5ac45…adba</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-ruby-rspec.jpg" data-cert-title="Ruby: Testing with RSpec" data-cert-sub="LinkedIn Learning · May 03, 2026 · ID: b223a6f5ac45c7953a9ee7f93a0eac8409d0a7f1b1c17b30b13b69f76243adba">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-ledger-card" data-category="systems" hidden>
+              <div>
+                <div class="cert-ledger-top">
+                  <span class="mono">May 03, 2026 · 4h 20m</span>
+                  <span class="cert-platform-pill mono">LinkedIn Learning</span>
+                </div>
+                <h3 class="cert-ledger-title">Excel: Learning VBA</h3>
+              </div>
+              <div class="cert-ledger-foot">
+                <span class="cert-ledger-id mono">ID: 122a3a96ab98…6eba</span>
+                <div class="cert-ledger-actions">
+                  <button type="button" class="cert-view-btn mono" data-cert-src="assets/certificates/linkedin-excel-vba.jpg" data-cert-title="Excel: Learning VBA" data-cert-sub="LinkedIn Learning · May 03, 2026 · ID: 122a3a96ab98a2856027b21b996e1c25d0640278b754ab4f87e2e4e283266eba">Preview ↗</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="cert-more-wrap">
+            <button type="button" class="cert-more-btn" id="cert-more-btn" aria-expanded="false">
+              Show all 18 certificates (12 more)
+            </button>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <footer class="contact-section dark-surface" id="contact">
+      <div class="container">
+        <div class="contact-grid reveal-item">
+          <div class="contact-lead">
+            <div class="mono section-kicker">05 / Contact</div>
+            <h2 class="contact-title">Looking for my first full-time role in software development</h2>
+            <p class="contact-sub">
+              Recent BCA graduate based in Bengaluru, Karnataka. Open to entry-level software, web, Python, and application development opportunities.
+            </p>
+            <div class="contact-cta-row">
+              <a href="mailto:ten.kun8424@gmail.com" class="btn btn-light">
+                <span>ten.kun8424@gmail.com</span>
+                <span class="btn-arrow dark-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+              <button type="button" class="btn btn-outline copy-email-btn" data-email="ten.kun8424@gmail.com">
+                <span class="copy-label">Copy address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <a href="mailto:ten.kun8424@gmail.com" class="contact-row">
+              <span class="mono contact-key">Email</span>
+              <span class="contact-val">ten.kun8424@gmail.com</span>
+              <span class="contact-icon" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/tenzinkunfel" target="_blank" rel="noopener noreferrer" class="contact-row">
+              <span class="mono contact-key">LinkedIn</span>
+              <span class="contact-val">linkedin.com/in/tenzinkunfel</span>
+              <span class="contact-icon" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/Tenzin-glitch" target="_blank" rel="noopener noreferrer" class="contact-row">
+              <span class="mono contact-key">GitHub</span>
+              <span class="contact-val">github.com/Tenzin-glitch</span>
+              <span class="contact-icon" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-colophon">
+          <div class="mono muted-text">Tenzin Kunfel · Bengaluru, India</div>
+          <a href="#top" class="back-top mono">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+    <div class="cert-modal-box">
+      <div class="cert-modal-head">
+        <div class="cert-modal-meta">
+          <div class="cert-modal-title" id="cert-modal-title">Certificate</div>
+          <div class="cert-modal-sub mono" id="cert-modal-sub"></div>
+        </div>
+        <div class="cert-modal-controls">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="cert-modal-verify" id="cert-modal-verify" hidden>Verify ↗</a>
+          <button type="button" class="cert-modal-nav" id="cert-modal-prev" aria-label="Previous certificate">←</button>
+          <button type="button" class="cert-modal-nav" id="cert-modal-next" aria-label="Next certificate">→</button>
+          <button type="button" class="cert-modal-close" id="cert-modal-close">Close</button>
+        </div>
+      </div>
+      <img src="" alt="" class="cert-modal-img" id="cert-modal-img">
+    </div>
+  </div>
+
+  <script type="module">
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let animeLib = null;
+    try {
+      animeLib = await import('https://esm.sh/animejs@4.0.2');
+    } catch {
+      animeLib = null;
+    }
+
+    const safeAnimate = (target, params) => {
+      if (prefersReducedMotion || !animeLib?.animate) return;
+      animeLib.animate(target, params);
+    };
+
+    // 1. Live Bengaluru clock (IST)
+    function initClock() {
+      const clockEl = document.getElementById('ist-clock');
+      if (!clockEl) return;
+
+      const update = () => {
+        try {
+          const time = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+          clockEl.textContent = `${time} IST · Bengaluru`;
+        } catch {
+          clockEl.textContent = 'Bengaluru, India';
+        }
+      };
+
+      update();
+      setInterval(update, 30000);
+    }
+
+    // 2. Sticky header border + smooth scroll progress hairline
+    function initHeaderScroll() {
+      const header = document.getElementById('site-header');
+      const bar = document.getElementById('scroll-progress');
+      if (!header) return;
+
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        header.classList.toggle('is-scrolled', y > 12);
+        if (bar && !prefersReducedMotion) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.max(0, Math.min(1, y / maxScroll));
+          bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    }
+
+    // 3. Mobile menu toggle with link stagger, scroll lock, and Escape handling
+    function initMobileMenu() {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (!toggle || !menu) return;
+      const links = menu.querySelectorAll('.mobile-nav-link');
+
+      const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-hidden', String(!open));
+        menu.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+
+        if (open && links.length && !prefersReducedMotion && animeLib?.animate && animeLib?.stagger) {
+          animeLib.animate(links, {
+            opacity: [0, 1],
+            translateY: [14, 0],
+            duration: 320,
+            delay: animeLib.stagger(45, { start: 60 }),
+            ease: 'outCubic'
+          });
+        }
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      });
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 860) setOpen(false);
+      });
+    }
+
+    // 4. Hero viewfinder switcher with frame counter tick and inner element stagger
+    function initViewfinder() {
+      const tabs = document.querySelectorAll('.vf-tab');
+      const previews = document.querySelectorAll('.vf-preview');
+      const indexEl = document.getElementById('vf-index');
+      if (!tabs.length) return;
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          if (tab.classList.contains('is-active')) return;
+          const target = tab.dataset.target;
+
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+
+          previews.forEach((panel) => {
+            const match = panel.dataset.preview === target;
+            panel.classList.toggle('is-active', match);
+            if (match && !prefersReducedMotion && animeLib?.animate) {
+              const parts = panel.querySelectorAll('.schematic-bar, .sch-hero-block, .sch-cell, .sch-rail, .sch-editor');
+              animeLib.animate(panel, {
+                opacity: [0, 1],
+                duration: 240,
+                ease: 'outCubic'
+              });
+              if (parts.length && animeLib?.stagger) {
+                animeLib.animate(parts, {
+                  opacity: [0, 1],
+                  translateY: [8, 0],
+                  duration: 280,
+                  delay: animeLib.stagger(38),
+                  ease: 'outCubic'
+                });
+              }
+            }
+          });
+
+          if (indexEl) {
+            indexEl.textContent = `Frame 0${idx + 1} / 02`;
+            safeAnimate(indexEl, {
+              opacity: [0.35, 1],
+              translateY: [-5, 0],
+              duration: 220,
+              ease: 'outCubic'
+            });
+          }
+        });
+      });
+    }
+
+    // 5. Project case-study breakdown drawers with smooth stagger
+    function initWorkBreakdowns() {
+      document.querySelectorAll('.work-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('aria-controls');
+          const panel = id ? document.getElementById(id) : null;
+          if (!panel) return;
+
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          panel.hidden = expanded;
+
+          if (!expanded && !prefersReducedMotion && animeLib?.animate) {
+            animeLib.animate(panel, {
+              opacity: [0, 1],
+              translateY: [8, 0],
+              duration: 260,
+              ease: 'outCubic'
+            });
+            const blocks = panel.querySelectorAll('.detail-block');
+            if (blocks.length && animeLib?.stagger) {
+              animeLib.animate(blocks, {
+                opacity: [0, 1],
+                translateY: [8, 0],
+                duration: 260,
+                delay: animeLib.stagger(55, { start: 40 }),
+                ease: 'outCubic'
+              });
+            }
+          }
+        });
+      });
+    }
+
+    // 6. Copy email action with tactile confirmation
+    function initCopyEmail() {
+      document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        const label = btn.querySelector('.copy-label');
+        const original = label ? label.textContent : 'Copy email';
+        let timer;
+
+        btn.addEventListener('click', async () => {
+          const email = btn.dataset.email || 'ten.kun8424@gmail.com';
+          try {
+            await navigator.clipboard.writeText(email);
+            if (label) label.textContent = 'Copied';
+          } catch {
+            if (label) label.textContent = email;
+          }
+
+          safeAnimate(btn, {
+            scale: [0.97, 1],
+            duration: 220,
+            ease: 'outCubic'
+          });
+
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            if (label) label.textContent = original;
+          }, 1800);
+        });
+      });
+    }
+
+    // 7. Hero Anime.js v4 entrance choreography (reticle draw + masked lines + viewfinder settle)
+    function initHeroEntrance() {
+      if (prefersReducedMotion || !animeLib?.createTimeline || !animeLib?.stagger) return;
+
+      const lines = document.querySelectorAll('.hero-title .line-inner');
+      const heroCopyItems = document.querySelectorAll('.eyebrow, .hero-sub, .hero-actions');
+      const frameCard = document.querySelector('.viewfinder-card');
+      const corners = document.querySelectorAll('.vf-corner');
+      const footItems = document.querySelectorAll('.hero-foot-item');
+
+      const tl = animeLib.createTimeline({
+        defaults: { ease: 'outCubic' }
+      });
+
+      if (animeLib?.createDrawable) {
+        const markPaths = document.querySelectorAll('.frame-mark path');
+        if (markPaths.length) {
+          tl.add(animeLib.createDrawable(markPaths), {
+            draw: ['0 0', '0 1'],
+            duration: 420
+          }, 0);
+        }
+      }
+
+      tl.add(lines, {
+        translateY: ['105%', '0%'],
+        duration: 640,
+        delay: animeLib.stagger(75)
+      }, 40).add(heroCopyItems, {
+        opacity: [0.35, 1],
+        translateY: [10, 0],
+        duration: 480,
+        delay: animeLib.stagger(55)
+      }, 140);
+
+      if (frameCard) {
+        tl.add(frameCard, {
+          opacity: [0.4, 1],
+          translateY: [12, 0],
+          duration: 520
+        }, 160);
+      }
+
+      if (corners.length) {
+        tl.add(corners, {
+          opacity: [0, 1],
+          scale: [0.82, 1],
+          duration: 320,
+          delay: animeLib.stagger(35)
+        }, 260);
+      }
+
+      if (footItems.length) {
+        tl.add(footItems, {
+          opacity: [0.4, 1],
+          translateY: [8, 0],
+          duration: 420,
+          delay: animeLib.stagger(50)
+        }, 280);
+      }
+    }
+
+    // 8. Manifesto word-by-word scroll illumination
+    function initManifestoScroll() {
+      const el = document.getElementById('manifesto-text');
+      if (!el) return;
+
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      const spans = words.map((word, idx) => {
+        const span = document.createElement('span');
+        span.className = 'manifesto-word';
+        span.textContent = idx < words.length - 1 ? `${word} ` : word;
+        if (prefersReducedMotion) span.classList.add('is-lit');
+        el.appendChild(span);
+        return span;
+      });
+
+      if (prefersReducedMotion) return;
+
+      let ticking = false;
+      const updateLit = () => {
+        ticking = false;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const start = vh * 0.86;
+        const end = vh * 0.30;
+        const raw = (start - rect.top) / (start - end);
+        const progress = Math.max(0, Math.min(1, raw));
+        const litCount = Math.round(progress * spans.length);
+
+        spans.forEach((span, i) => {
+          span.classList.toggle('is-lit', i < litCount);
+        });
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateLit);
+        }
+      };
+
+      updateLit();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // 9. Section reveal + child stagger animations on scroll (once)
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!items.length || prefersReducedMotion || !('IntersectionObserver' in window)) return;
+
+      const staggerSelectors = [
+        '.about-list li',
+        '.skill-card',
+        '.ledger-row',
+        '.cert-card',
+        '.cert-ledger-card:not([hidden])',
+        '.contact-row'
+      ];
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target;
+            observer.unobserve(target);
+
+            safeAnimate(target, {
+              opacity: [0.25, 1],
+              translateY: [14, 0],
+              duration: 460,
+              ease: 'outCubic'
+            });
+
+            if (animeLib?.animate && animeLib?.stagger) {
+              for (const sel of staggerSelectors) {
+                const children = target.querySelectorAll(sel);
+                if (children.length) {
+                  animeLib.animate(Array.from(children).slice(0, 8), {
+                    opacity: [0.2, 1],
+                    translateY: [10, 0],
+                    duration: 380,
+                    delay: animeLib.stagger(45, { start: 60 }),
+                    ease: 'outCubic'
+                  });
+                }
+              }
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      );
+
+      items.forEach((item) => observer.observe(item));
+    }
+
+    // 10. Coursework certificate filters & expand toggle with staggered reveal
+    function initCertFilters() {
+      const filterBtns = Array.from(document.querySelectorAll('.cert-filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.cert-ledger-card'));
+      const countEl = document.getElementById('cert-count');
+      const moreBtn = document.getElementById('cert-more-btn');
+      if (!filterBtns.length || !cards.length) return;
+
+      let activeFilter = 'all';
+      let showAll = false;
+
+      const render = (shouldAnimate = false) => {
+        let visibleCount = 0;
+        let matchingCount = 0;
+        const shownCards = [];
+
+        cards.forEach((card) => {
+          const matches = activeFilter === 'all' || card.dataset.category === activeFilter;
+          if (!matches) {
+            card.hidden = true;
+            return;
+          }
+          matchingCount += 1;
+          const shouldShow = activeFilter !== 'all' || showAll || card.dataset.featured === 'true';
+          card.hidden = !shouldShow;
+          if (shouldShow) {
+            visibleCount += 1;
+            shownCards.push(card);
+          }
+        });
+
+        if (shouldAnimate && shownCards.length && !prefersReducedMotion && animeLib?.animate && animeLib?.stagger) {
+          animeLib.animate(shownCards, {
+            opacity: [0, 1],
+            translateY: [10, 0],
+            duration: 300,
+            delay: animeLib.stagger(28, { start: 0 }),
+            ease: 'outCubic'
+          });
+        }
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visibleCount} of ${matchingCount} · Coursera & LinkedIn Learning`;
+        }
+
+        if (moreBtn) {
+          const hasOverflow = activeFilter === 'all' && matchingCount > 6;
+          moreBtn.hidden = !hasOverflow;
+          moreBtn.setAttribute('aria-expanded', String(showAll));
+          moreBtn.textContent = showAll
+            ? 'Show fewer certificates'
+            : `Show all ${matchingCount} certificates (${matchingCount - 6} more)`;
+        }
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.certFilter || 'all';
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          render(true);
+        });
+      });
+
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          showAll = !showAll;
+          render(true);
+        });
+      }
+
+      render(false);
+    }
+
+    // 11. Certificate lightbox modal with animated open/close & directional slide
+    function initCertModal() {
+      const modal = document.getElementById('cert-modal');
+      const modalBox = modal?.querySelector('.cert-modal-box');
+      const modalImg = document.getElementById('cert-modal-img');
+      const modalTitle = document.getElementById('cert-modal-title');
+      const modalSub = document.getElementById('cert-modal-sub');
+      const modalVerify = document.getElementById('cert-modal-verify');
+      const prevBtn = document.getElementById('cert-modal-prev');
+      const nextBtn = document.getElementById('cert-modal-next');
+      const closeBtn = document.getElementById('cert-modal-close');
+      if (!modal || !modalBox || !modalImg || !modalTitle || !closeBtn) return;
+
+      const allTriggers = Array.from(document.querySelectorAll('.cert-card, .cert-feature-card, .cert-view-btn'));
+      let activeTriggers = [];
+      let currentIndex = 0;
+      let lastFocus = null;
+      let isClosing = false;
+
+      const getVisibleTriggers = () =>
+        allTriggers.filter((el) => {
+          const ledgerCard = el.closest('.cert-ledger-card');
+          return !ledgerCard || !ledgerCard.hidden;
+        });
+
+      const showAt = (idx, direction = 0) => {
+        const trigger = activeTriggers[idx];
+        if (!trigger) return;
+        currentIndex = idx;
+
+        const img = trigger.querySelector('img');
+        modalImg.src = trigger.dataset.certSrc || '';
+        modalImg.alt = img ? img.alt : (trigger.dataset.certTitle || 'Certificate');
+        modalTitle.textContent = trigger.dataset.certTitle || 'Certificate';
+
+        if (modalSub) {
+          modalSub.textContent = trigger.dataset.certSub || '';
+        }
+
+        if (modalVerify) {
+          const verifyUrl = trigger.dataset.certVerify;
+          if (verifyUrl) {
+            modalVerify.href = verifyUrl;
+            modalVerify.hidden = false;
+          } else {
+            modalVerify.hidden = true;
+          }
+        }
+
+        if (prevBtn) prevBtn.disabled = currentIndex <= 0;
+        if (nextBtn) nextBtn.disabled = currentIndex >= activeTriggers.length - 1;
+
+        if (direction !== 0) {
+          safeAnimate(modalImg, {
+            opacity: [0.3, 1],
+            translateX: [direction * 18, 0],
+            duration: 220,
+            ease: 'outCubic'
+          });
+        }
+      };
+
+      const finishClose = () => {
+        modal.hidden = true;
+        isClosing = false;
+        document.body.classList.remove('menu-open');
+        if (lastFocus) lastFocus.focus();
+      };
+
+      const close = () => {
+        if (modal.hidden || isClosing) return;
+        if (prefersReducedMotion || !animeLib?.animate) {
+          finishClose();
+          return;
+        }
+        isClosing = true;
+        animeLib.animate(modalBox, {
+          opacity: [1, 0],
+          translateY: [0, 8],
+          scale: [1, 0.985],
+          duration: 160,
+          ease: 'outCubic'
+        });
+        animeLib.animate(modal, {
+          opacity: [1, 0],
+          duration: 170,
+          ease: 'outCubic',
+          onComplete: finishClose
+        });
+      };
+
+      allTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (isClosing) return;
+          lastFocus = trigger;
+          activeTriggers = getVisibleTriggers();
+          const idx = Math.max(0, activeTriggers.indexOf(trigger));
+          showAt(idx, 0);
+          modal.hidden = false;
+          document.body.classList.add('menu-open');
+          closeBtn.focus();
+
+          if (!prefersReducedMotion && animeLib?.animate) {
+            animeLib.animate(modal, {
+              opacity: [0, 1],
+              duration: 200,
+              ease: 'outCubic'
+            });
+            animeLib.animate(modalBox, {
+              opacity: [0, 1],
+              translateY: [14, 0],
+              scale: [0.98, 1],
+              duration: 260,
+              ease: 'outCubic'
+            });
+          }
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (currentIndex > 0) showAt(currentIndex - 1, -1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (currentIndex < activeTriggers.length - 1) showAt(currentIndex + 1, 1);
+        });
+      }
+
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft' && currentIndex > 0) showAt(currentIndex - 1, -1);
+        if (e.key === 'ArrowRight' && currentIndex < activeTriggers.length - 1) showAt(currentIndex + 1, 1);
+      });
+    }
+
+    initClock();
+    initHeaderScroll();
+    initMobileMenu();
+    initViewfinder();
+    initWorkBreakdowns();
+    initCopyEmail();
+    initHeroEntrance();
+    initManifestoScroll();
+    initScrollReveals();
+    initCertFilters();
+    initCertModal();
+  </script>
+</body>
+</html>
