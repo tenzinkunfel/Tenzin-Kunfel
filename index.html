@@ -718,9 +718,15 @@
 
     .vf-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 8px;
       margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .vf-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .vf-tab {
@@ -2028,7 +2034,7 @@
             <span class="vf-corner br" aria-hidden="true"></span>
 
             <div class="vf-top">
-              <span class="mono vf-index" id="vf-index">Frame 01 / 02</span>
+              <span class="mono vf-index" id="vf-index">Frame 01 / 03</span>
               <span class="mono vf-status">
                 <span class="status-dot" aria-hidden="true"></span>
                 Open to entry-level roles
@@ -2036,48 +2042,74 @@
             </div>
 
             <div class="vf-stage" id="vf-stage">
-              <div class="vf-preview is-active" data-preview="eco-brick">
+              <div class="vf-preview is-active" data-preview="job-radar">
                 <div class="schematic">
                   <div class="schematic-bar">
-                    <span>eco-brick</span>
-                    <a href="https://www.figma.com/community/file/1572263487514728368/eco-brick-connect-app-design" target="_blank" rel="noopener noreferrer" class="schematic-link">Figma file ↗</a>
+                    <span>job-radar</span>
+                    <a href="https://tenzinkunfel.github.io/job-radar/" target="_blank" rel="noopener noreferrer" class="schematic-link">Live site ↗</a>
                   </div>
                   <div class="schematic-body">
                     <div class="sch-hero-block">
-                      <div class="sch-tag">Sustainable construction</div>
-                      <div class="sch-heading">Eco-friendly brick alternatives</div>
-                      <p class="sch-copy">Web platform exploring plastic waste collection, user workflows, and digital engagement around sustainable building practices.</p>
+                      <div class="sch-tag">React · Leaflet · PostGIS</div>
+                      <div class="sch-heading">Spatial job discovery map</div>
+                      <p class="sch-copy">Interactive job radar map with landmark geocoding, multi-source job aggregation, and ATS scam-risk checks.</p>
                     </div>
                     <div class="sch-cols">
                       <div class="sch-cell">
                         <span class="mono">01</span>
-                        <strong>Waste collection flow</strong>
+                        <strong>Radius map search</strong>
                       </div>
                       <div class="sch-cell">
                         <span class="mono">02</span>
-                        <strong>Digital engagement</strong>
+                        <strong>Scam-risk scoring</strong>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="vf-preview" data-preview="think-write">
+              <div class="vf-preview" data-preview="serviceflow">
                 <div class="schematic">
                   <div class="schematic-bar">
-                    <span>think-and-write</span>
-                    <a href="https://tenzinkunfel.github.io/Think-Write/" target="_blank" rel="noopener noreferrer" class="schematic-link">Live site ↗</a>
+                    <span>serviceflow</span>
+                    <a href="https://tenzinkunfel.github.io/serviceflow/" target="_blank" rel="noopener noreferrer" class="schematic-link">Live site ↗</a>
                   </div>
                   <div class="schematic-body">
                     <div class="sch-split">
                       <div class="sch-rail">
-                        <span class="sch-pill active">Outline</span>
-                        <span class="sch-pill">Draft</span>
-                        <span class="sch-pill">Assist</span>
+                        <span class="sch-pill active">QR Spot</span>
+                        <span class="sch-pill">Orders</span>
+                        <span class="sch-pill">Billing</span>
                       </div>
                       <div class="sch-editor">
-                        <div class="sch-heading">Academic writing workspace</div>
-                        <p class="sch-copy">A concept exploring academic writing, assignment workflows, and AI-assisted tools in one structured flow.</p>
+                        <div class="sch-heading">Multi-tenant QR platform</div>
+                        <p class="sch-copy">No-login guest QR ordering, live staff dispatch, billing, and customizable venue design presets.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vf-preview" data-preview="amo-nyc">
+                <div class="schematic">
+                  <div class="schematic-bar">
+                    <span>amo-nyc-store</span>
+                    <a href="https://tenzinkunfel.github.io/amo-nyc-store/" target="_blank" rel="noopener noreferrer" class="schematic-link">Live site ↗</a>
+                  </div>
+                  <div class="schematic-body">
+                    <div class="sch-hero-block">
+                      <div class="sch-tag">HTML · CSS · JavaScript</div>
+                      <div class="sch-heading">AMO NYC jewelry storefront</div>
+                      <p class="sch-copy">Editorial e-commerce catalog and boutique storefront built in vanilla HTML, CSS, and JavaScript.</p>
+                    </div>
+                    <div class="sch-cols">
+                      <div class="sch-cell">
+                        <span class="mono">01</span>
+                        <strong>Dynamic catalog</strong>
+                      </div>
+                      <div class="sch-cell">
+                        <span class="mono">02</span>
+                        <strong>Responsive storefront</strong>
                       </div>
                     </div>
                   </div>
@@ -2086,13 +2118,17 @@
             </div>
 
             <div class="vf-tabs" role="tablist" aria-label="Featured projects">
-              <button type="button" class="vf-tab is-active" role="tab" aria-selected="true" data-target="eco-brick">
+              <button type="button" class="vf-tab is-active" role="tab" aria-selected="true" data-target="job-radar">
                 <span class="mono">01</span>
-                <span>Eco Brick</span>
+                <span>JobRadar</span>
               </button>
-              <button type="button" class="vf-tab" role="tab" aria-selected="false" data-target="think-write">
+              <button type="button" class="vf-tab" role="tab" aria-selected="false" data-target="serviceflow">
                 <span class="mono">02</span>
-                <span>Think &amp; Write</span>
+                <span>ServiceFlow</span>
+              </button>
+              <button type="button" class="vf-tab" role="tab" aria-selected="false" data-target="amo-nyc">
+                <span class="mono">03</span>
+                <span>AMO NYC</span>
               </button>
             </div>
           </div>
@@ -2170,6 +2206,9 @@
               <span>HTML</span>
               <span>CSS</span>
               <span>JavaScript</span>
+              <span>TypeScript</span>
+              <span>React &amp; Next.js</span>
+              <span>Tailwind CSS</span>
               <span>Python</span>
               <span>Basic UI/UX Design</span>
               <span>GitHub</span>
@@ -2212,24 +2251,28 @@
 
         <div class="work-list">
           <!-- Project 01 -->
-          <article class="work-item reveal-item" data-project="eco-brick">
+          <article class="work-item reveal-item" data-project="job-radar">
             <div class="work-meta">
               <span class="mono work-num">01</span>
-              <span class="mono work-type">Web Platform</span>
+              <span class="mono work-type">Full-Stack Web App</span>
             </div>
 
             <div class="work-main">
               <div class="work-top">
                 <div>
-                  <h3 class="work-title">Eco Brick</h3>
-                  <p class="work-subtitle">Sustainability Awareness Web Platform</p>
+                  <h3 class="work-title">JobRadar</h3>
+                  <p class="work-subtitle">Spatial Job Discovery Map &amp; Aggregation Engine</p>
                 </div>
                 <div class="work-actions">
-                  <a href="https://www.figma.com/community/file/1572263487514728368/eco-brick-connect-app-design" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
-                    <span>View Figma design</span>
+                  <a href="https://tenzinkunfel.github.io/job-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+                    <span>Visit live site</span>
                     <span aria-hidden="true">↗</span>
                   </a>
-                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-eco-brick">
+                  <a href="https://github.com/tenzinkunfel/job-radar" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    <span>GitHub repo</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-job-radar">
                     <span>Inspect details</span>
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2239,26 +2282,27 @@
               </div>
 
               <p class="work-desc">
-                A project focused on sustainable construction and eco-friendly brick alternatives. Explores plastic waste collection, user workflows, and digital engagement around practical sustainability awareness.
+                A mobile-first web application for discovering local and remote jobs on an interactive radar map, featuring landmark geocoding, multi-source job aggregation, spatial radius queries, and rule-based scam-risk scoring.
               </p>
 
               <div class="tag-row">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">User Workflows</span>
-                <span class="tag">UI/UX Design</span>
+                <span class="tag">React 18</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">Leaflet</span>
+                <span class="tag">Supabase / PostGIS</span>
+                <span class="tag">Node.js</span>
               </div>
 
-              <div class="work-details" id="details-eco-brick" hidden>
+              <div class="work-details" id="details-job-radar" hidden>
                 <div class="details-grid">
                   <div class="detail-block">
                     <div class="mono detail-label">Scope</div>
-                    <p>Built as a web-based platform exploring how eco-friendly brick alternatives and plastic waste collection can be presented clearly to everyday users.</p>
+                    <p>Built a Node.js ingestion pipeline using Arbeitnow and OpenStreetMap Nominatim geocoding, backed by Supabase PostgreSQL + PostGIS spatial radius queries and scheduled GitHub Actions updates.</p>
                   </div>
                   <div class="detail-block">
                     <div class="mono detail-label">Focus</div>
-                    <p>Structured content presentation, accessible layout choices, and straightforward user flows aimed at clear digital engagement.</p>
+                    <p>Paired an interactive Leaflet map and bottom-drawer job explorer with a rule-based ATS verification and scam-risk scoring filter.</p>
                   </div>
                 </div>
               </div>
@@ -2266,9 +2310,125 @@
           </article>
 
           <!-- Project 02 -->
-          <article class="work-item reveal-item" data-project="think-write">
+          <article class="work-item reveal-item" data-project="serviceflow">
             <div class="work-meta">
               <span class="mono work-num">02</span>
+              <span class="mono work-type">SaaS Web Platform</span>
+            </div>
+
+            <div class="work-main">
+              <div class="work-top">
+                <div>
+                  <h3 class="work-title">ServiceFlow</h3>
+                  <p class="work-subtitle">Multi-Tenant B2B QR Ordering &amp; Operations Platform</p>
+                </div>
+                <div class="work-actions">
+                  <a href="https://tenzinkunfel.github.io/serviceflow/" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+                    <span>Visit live site</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://github.com/tenzinkunfel/serviceflow" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    <span>GitHub repo</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-serviceflow">
+                    <span>Inspect details</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="work-desc">
+                A multi-tenant B2B web platform for restaurants, salons, hotels, and clinics enabling spot-specific QR ordering without login, live staff dispatch, billing, and customizable guest design presets.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">QR Studio</span>
+                <span class="tag">Vitest</span>
+              </div>
+
+              <div class="work-details" id="details-serviceflow" hidden>
+                <div class="details-grid">
+                  <div class="detail-block">
+                    <div class="mono detail-label">Scope</div>
+                    <p>Modeled a domain-neutral architecture across businesses, branches, spots, offerings, visits, orders, and bills, including print-ready PNG/SVG/PDF QR generation.</p>
+                  </div>
+                  <div class="detail-block">
+                    <div class="mono detail-label">Focus</div>
+                    <p>Built a guest design studio with 7 venue presets and a lightweight mobile catalog with live order status tracking and counter/online settlement flows.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="work-item reveal-item" data-project="amo-nyc">
+            <div class="work-meta">
+              <span class="mono work-num">03</span>
+              <span class="mono work-type">E-Commerce UI</span>
+            </div>
+
+            <div class="work-main">
+              <div class="work-top">
+                <div>
+                  <h3 class="work-title">AMO NYC Store</h3>
+                  <p class="work-subtitle">Fine Jewelry Storefront &amp; Interactive Catalog</p>
+                </div>
+                <div class="work-actions">
+                  <a href="https://tenzinkunfel.github.io/amo-nyc-store/" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+                    <span>Visit live site</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://github.com/tenzinkunfel/amo-nyc-store" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    <span>GitHub repo</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-amo-nyc">
+                    <span>Inspect details</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="work-desc">
+                A responsive e-commerce storefront and product catalog built with vanilla HTML, CSS, and JavaScript, featuring editorial typography, category browsing, and boutique status updates.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Catalog UI</span>
+                <span class="tag">Responsive Design</span>
+              </div>
+
+              <div class="work-details" id="details-amo-nyc" hidden>
+                <div class="details-grid">
+                  <div class="detail-block">
+                    <div class="mono detail-label">Scope</div>
+                    <p>Implemented a multi-category jewelry storefront (`index.html`, `styles.css`, `catalog.js`, `app.js`) without external frontend frameworks.</p>
+                  </div>
+                  <div class="detail-block">
+                    <div class="mono detail-label">Focus</div>
+                    <p>Structured editorial product presentation with paired serif/sans typography, scannable collection browsing, and clean storefront navigation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="work-item reveal-item" data-project="think-write">
+            <div class="work-meta">
+              <span class="mono work-num">04</span>
               <span class="mono work-type">Productivity Concept</span>
             </div>
 
@@ -2312,6 +2472,60 @@
                   <div class="detail-block">
                     <div class="mono detail-label">Focus</div>
                     <p>Designed clean workflow stages for outlining, drafting, and organizing ideas without cluttering the writing surface.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 05 -->
+          <article class="work-item reveal-item" data-project="eco-brick">
+            <div class="work-meta">
+              <span class="mono work-num">05</span>
+              <span class="mono work-type">Web &amp; UI Concept</span>
+            </div>
+
+            <div class="work-main">
+              <div class="work-top">
+                <div>
+                  <h3 class="work-title">Eco Brick</h3>
+                  <p class="work-subtitle">Sustainability Awareness Web Platform</p>
+                </div>
+                <div class="work-actions">
+                  <a href="https://www.figma.com/community/file/1572263487514728368/eco-brick-connect-app-design" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+                    <span>View Figma design</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm work-toggle" aria-expanded="false" aria-controls="details-eco-brick">
+                    <span>Inspect details</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="work-desc">
+                A project focused on sustainable construction and eco-friendly brick alternatives. Explores plastic waste collection, user workflows, and digital engagement around practical sustainability awareness.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">User Workflows</span>
+                <span class="tag">UI/UX Design</span>
+              </div>
+
+              <div class="work-details" id="details-eco-brick" hidden>
+                <div class="details-grid">
+                  <div class="detail-block">
+                    <div class="mono detail-label">Scope</div>
+                    <p>Built as a web-based platform exploring how eco-friendly brick alternatives and plastic waste collection can be presented clearly to everyday users.</p>
+                  </div>
+                  <div class="detail-block">
+                    <div class="mono detail-label">Focus</div>
+                    <p>Structured content presentation, accessible layout choices, and straightforward user flows aimed at clear digital engagement.</p>
                   </div>
                 </div>
               </div>
@@ -2975,7 +3189,7 @@
           });
 
           if (indexEl) {
-            indexEl.textContent = `Frame 0${idx + 1} / 02`;
+            indexEl.textContent = `Frame 0${idx + 1} / 0${tabs.length}`;
             safeAnimate(indexEl, {
               opacity: [0.35, 1],
               translateY: [-5, 0],
