@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tenzinkunfel.github.io/Tenzin-Kunfel/sitemap.xml
